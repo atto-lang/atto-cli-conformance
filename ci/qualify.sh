@@ -27,4 +27,4 @@ export ATTO_NODE="$(command -v node)"
 export ATTO_JS_CHECK="$tmp/js/bin/oreslang-jsc.mjs"
 export ATTO_FORGE_CHECK="$tmp/build/forge_scalar"
 cd "$root"
-cargo test --locked --test portable_check -- --ignored --nocapture
+cargo test --locked --test portable_check actual_js_and_forge_diagnostic_transport -- --ignored --nocapture
