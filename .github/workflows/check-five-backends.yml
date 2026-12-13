@@ -27,4 +27,5 @@ jobs:
         if: matrix.backend == 'net'
         with:
           dotnet-version: '8.0.x'
+      - run: node formal/backend-matrix-reference.mjs
       - run: bash ci/qualify-five.sh "${{ matrix.backend }}"

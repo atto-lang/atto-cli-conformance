@@ -1,0 +1,3 @@
+## Bounded reference model
+
+Run `node formal/backend-matrix-reference.mjs`. This model exhaustively enumerates six abstract evidence classes for each of seven required source compilers, compares the aggregate admission rule with an independent ordinal oracle, checks reversal invariance, missing/duplicate/host-substitution rosters, and rejects four deliberately weakened rules. The state `exact-main-pass` is an assumption about independently authenticated execution, not a result produced by this model. It does not validate actual receipts, compile a guest, qualify a release or repair the Rust compiler. Keep real compiler tests required. Node is used only for the source-free formal reference, not a shipped CLI.
