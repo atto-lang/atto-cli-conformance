@@ -17,4 +17,5 @@ jobs:
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - run: node formal/cli-relocation-reference.mjs
       - run: cargo test --locked --test layout --test rust_cli_evidence_model
