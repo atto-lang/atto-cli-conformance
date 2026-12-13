@@ -15,8 +15,8 @@ fetch_exact() {
   test -z "$(git -C "$dir" status --porcelain)"
   printf '%s %s %s\n' "$repo" "$sha" "$tree"
 }
-fetch_exact atto-source.js 475778d7555cdc4bc0f1980f798ecae26dbbbea7 dcd236873edd3314c271be5d98f3f508bfc1dee3 "$tmp/js"
-fetch_exact atto-source.forge 92e14cb0d3be4b68f1a054df50cd204223884b50 9200cf4c32ff75d598688d21e600477c781fe318 "$tmp/forge"
+fetch_exact atto-source.js 9e57110c89af2fc95e742abf689f2facdb425b1e 38f032534a4ef052b93bf99acc459a6439f85252 "$tmp/js"
+fetch_exact atto-source.forge d22dbb6100f75df30647dac2e36d2f469478a195 23ddc68b4afb25b6ecb9ee262afaa224d1a4cfa7 "$tmp/forge"
 node -e 'if (+process.versions.node.split(".")[0] < 22) process.exit(1)'
 node --version
 rustc --version
