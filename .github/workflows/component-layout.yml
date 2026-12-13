@@ -17,4 +17,4 @@ jobs:
         env:
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-      - run: python3 -m unittest discover -s layout -v
+      - run: cargo test --locked --test layout
