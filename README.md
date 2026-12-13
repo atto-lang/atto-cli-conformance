@@ -8,6 +8,14 @@ Initial scope: JS 475778d7555cdc4bc0f1980f798ecae26dbbbea7 and Forge 92e14cb0d3b
 
 Follow organization governance. A zero-step workflow is NOT_EXECUTED.
 
+## CLI contract
+
+The v1 candidate requires exact spec/component/toolchain identities, actual direct and launcher-mediated operations, meaningful output/exit/side-effect checks and negative cases. Coverage must include manifest validation, target projection, routing combinations, local fallback, managed failure and structured stdout. The JS/Forge lane described above is limited to direct diagnostic transports; it does not satisfy the remaining full CLI or backend qualification obligations.
+
+### Specification and qualification
+
+Candidate v1 sources: [commands](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/commands-v1.md), [dispatch](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/dispatch-v1.md), [manifest/distribution](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/cli-manifest-v1.md), [Rust repository layout](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/repository-layout-v1.md), [conformance](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/conformance-v1.md), [check verdicts](https://github.com/atto-lang/atto-cli-spec.md/blob/35de2dfed406db2ad4b74a78ce99ae7b6ff81362/spec/check-verdict-v1.md). Record unsupported and not-executed cases explicitly; requirements are not release evidence.
+
 ## Full component layout gate (candidate)
 
 Run `cargo run --locked --bin atto-cli-layout -- /explicit/component/checkout` to inspect the full profile in atto-cli-spec.md #5 and candidate MCP inventory in #4. Run `cargo test --locked --test layout` for positive/negative controls. The CLI and validator are Rust; the previous Python candidate is removed. Structural metadata, strict descriptor fields and SemVer are checked; Cargo build acceptance, interface readiness, release identity, registration authority and actual command behavior are independent. No components are discovered or executed. Cargo acceptance of the combined candidate lock and source CI remain unverified.
