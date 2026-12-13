@@ -17,18 +17,24 @@ fetch_exact() {
 }
 case "${1:-}" in
   llvm) repo=atto-source.llvm; sha=b0659e7f95fa98889b060bfd67de60431e5b92fb; tree=7f574d0a69c4bc3f5750734c6a38937eeb5fe798;;
+  rust-recovery) repo=atto-source.rs; sha=d463df04f814074eb532e757c0ee33b1a1353943; tree=3a4b0304870322cc4eaaf049fa4a6b58a7a07184;;
   rust) repo=atto-source.rs; sha=c72c97abcad6dabf45a237bfb1dd29ff8166362e; tree=83722e57bb0db8b80cebe1ee62b30726bda7ad2a;;
   cranelift) repo=atto-source.cranelift; sha=d2456cd6f21473a2d02369a68b296fac06f35d20; tree=fccf1b2881d26b21d6a60ed4ba72cc4d87f7a9cd;;
   net) repo=atto-source.net; sha=56232adcf5fb9c95024eedf2fc133d85c8b6001a; tree=5728578c9c043fc19baa863b71835713431d6deb;;
   java) repo=atto-source.java; sha=e0034b3d1dc8b9469b0d8813aead254892d338c6; tree=9f9da97b424d31dd3703c0c66a54221a4e3b4fff;;
-  *) echo "usage: qualify-five.sh {llvm|rust|cranelift|net|java}" >&2; exit 2;;
+  *) echo "usage: qualify-five.sh {llvm|rust|rust-recovery|cranelift|net|java}" >&2; exit 2;;
 esac
 fetch_exact "$repo" "$sha" "$tree" "$tmp/compiler"
-export ATTO_SELECTED_BACKEND="$1"
+if [ "$1" = rust-recovery ]; then
+  echo "CANDIDATE_ONLY: Rust atomic recovery, not mainline qualification"
+  export ATTO_SELECTED_BACKEND=rust
+else
+  export ATTO_SELECTED_BACKEND="$1"
+fi
 cd "$tmp/compiler"
 case "$1" in
   llvm) cargo build --locked --bin atto-llvm; export ATTO_BACKEND_PROGRAM="$PWD/target/debug/atto-llvm";;
-  rust) cargo build --locked --bin attoc; export ATTO_BACKEND_PROGRAM="$PWD/target/debug/attoc";;
+  rust|rust-recovery) cargo build --locked --bin attoc; export ATTO_BACKEND_PROGRAM="$PWD/target/debug/attoc";;
   cranelift) cargo build --locked --bin orescranelift; export ATTO_BACKEND_PROGRAM="$PWD/target/debug/orescranelift";;
   net) dotnet build compiler/Atto.Cil.Compiler/Atto.Cil.Compiler.csproj -c Release -o "$tmp/net"; export ATTO_BACKEND_PROGRAM="$(command -v dotnet)" ATTO_NET_DLL="$tmp/net/Atto.Cil.Compiler.dll";;
   java) mvn -B -DskipTests compile dependency:build-classpath -Dmdep.outputFile="$tmp/java-cp"; export ATTO_BACKEND_PROGRAM="$(command -v java)" ATTO_JAVA_CP="$PWD/target/classes:$(cat "$tmp/java-cp")";;
