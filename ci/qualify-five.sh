@@ -16,10 +16,10 @@ fetch_exact() {
   printf '%s %s %s\n' "$repo" "$sha" "$tree"
 }
 case "${1:-}" in
-  llvm) repo=atto-source.llvm; sha=b0659e7f95fa98889b060bfd67de60431e5b92fb; tree=7f574d0a69c4bc3f5750734c6a38937eeb5fe798;;
+  llvm) repo=atto-source.llvm; sha=96d8a7bf4d8d2f9a9a19f4bf27cb393444baa9bd; tree=c21b5e4a2e1e2c7b96732340a12a9e214d29c42f;;
   rust-recovery) repo=atto-source.rs; sha=8fbcdfb7f799092906ec212481bc566343f49b3f; tree=546122eff4c1d6faeb9197a995d34420ae1c6780;;
   rust) repo=atto-source.rs; sha=c72c97abcad6dabf45a237bfb1dd29ff8166362e; tree=83722e57bb0db8b80cebe1ee62b30726bda7ad2a;;
-  cranelift) repo=atto-source.cranelift; sha=d2456cd6f21473a2d02369a68b296fac06f35d20; tree=fccf1b2881d26b21d6a60ed4ba72cc4d87f7a9cd;;
+  cranelift) repo=atto-source.cranelift; sha=b6a416ff17f1935cf55e77771b4dfac006f2e009; tree=6ce915de36726981d0d4d85f7a621d50289fb6c0;;
   net) repo=atto-source.net; sha=56232adcf5fb9c95024eedf2fc133d85c8b6001a; tree=5728578c9c043fc19baa863b71835713431d6deb;;
   java) repo=atto-source.java; sha=e0034b3d1dc8b9469b0d8813aead254892d338c6; tree=9f9da97b424d31dd3703c0c66a54221a4e3b4fff;;
   *) echo "usage: qualify-five.sh {llvm|rust|rust-recovery|cranelift|net|java}" >&2; exit 2;;
