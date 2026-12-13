@@ -17,7 +17,7 @@ fetch_exact() {
 }
 case "${1:-}" in
   llvm) repo=atto-source.llvm; sha=b0659e7f95fa98889b060bfd67de60431e5b92fb; tree=7f574d0a69c4bc3f5750734c6a38937eeb5fe798;;
-  rust-recovery) repo=atto-source.rs; sha=d463df04f814074eb532e757c0ee33b1a1353943; tree=3a4b0304870322cc4eaaf049fa4a6b58a7a07184;;
+  rust-recovery) repo=atto-source.rs; sha=c4dde8a10dbdb5347d1aa55b964de06e9fefa126; tree=bb7cf07e66ff68c122a06acad045a2047e31462d;;
   rust) repo=atto-source.rs; sha=c72c97abcad6dabf45a237bfb1dd29ff8166362e; tree=83722e57bb0db8b80cebe1ee62b30726bda7ad2a;;
   cranelift) repo=atto-source.cranelift; sha=d2456cd6f21473a2d02369a68b296fac06f35d20; tree=fccf1b2881d26b21d6a60ed4ba72cc4d87f7a9cd;;
   net) repo=atto-source.net; sha=56232adcf5fb9c95024eedf2fc133d85c8b6001a; tree=5728578c9c043fc19baa863b71835713431d6deb;;
