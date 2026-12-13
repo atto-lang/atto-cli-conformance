@@ -15,8 +15,8 @@ fetch_exact() {
   test -z "$(git -C "$dir" status --porcelain)"
   printf '%s %s %s\n' "$repo" "$sha" "$tree"
 }
-fetch_exact atto-source.js 475778d7555cdc4bc0f1980f798ecae26dbbbea7 dcd236873edd3314c271be5d98f3f508bfc1dee3 "$tmp/js"
-fetch_exact atto-source.forge 92e14cb0d3be4b68f1a054df50cd204223884b50 9200cf4c32ff75d598688d21e600477c781fe318 "$tmp/forge"
+fetch_exact atto-source.js e82abbb83f894f8db74c6fd7bc586ff6e420539c e01c85d31b7bfe14592a6aa401fd01f4d20cbd50 "$tmp/js"
+fetch_exact atto-source.forge d22dbb6100f75df30647dac2e36d2f469478a195 23ddc68b4afb25b6ecb9ee262afaa224d1a4cfa7 "$tmp/forge"
 node -e 'if (+process.versions.node.split(".")[0] < 22) process.exit(1)'
 node --version
 rustc --version
@@ -27,4 +27,4 @@ export ATTO_NODE="$(command -v node)"
 export ATTO_JS_CHECK="$tmp/js/bin/oreslang-jsc.mjs"
 export ATTO_FORGE_CHECK="$tmp/build/forge_scalar"
 cd "$root"
-cargo test --locked --test portable_check -- --ignored --nocapture
+cargo test --locked --test portable_check actual_js_and_forge_diagnostic_transport -- --ignored --nocapture
