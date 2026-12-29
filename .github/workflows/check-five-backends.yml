@@ -1,0 +1,35 @@
+name: Five compiler diagnostic transport
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [llvm, java, rust, net, cranelift, rust-recovery]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify exact conformance checkout
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+      - uses: actions/setup-java@v4
+        if: matrix.backend == 'java'
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-dotnet@v4
+        if: matrix.backend == 'net'
+        with:
+          dotnet-version: '8.0.x'
+      - run: node formal/backend-matrix-reference.mjs
+      - run: bash ci/qualify-five.sh "${{ matrix.backend }}"
